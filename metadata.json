@@ -1,0 +1,6 @@
+{
+  "name": "Nexora AI",
+  "description": "Global AI-powered business ecosystem for e-commerce, wholesale B2B, professional services, and international operations across Pakistan and global markets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

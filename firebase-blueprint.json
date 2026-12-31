@@ -1,0 +1,275 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile for Nexora AI ecosystem.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string", "description": "Display name of the user." },
+        "email": { "type": "string", "description": "Optional email address (PII)." },
+        "businessName": { "type": "string", "description": "Optional store or company name." },
+        "role": { "type": "string", "enum": ["BUYER", "SELLER", "BUSINESS"] },
+        "country": { "type": "string", "description": "Primary market country." },
+        "currency": { "type": "string", "enum": ["PKR", "USD", "GBP", "AED", "SAR"] },
+        "language": { "type": "string", "enum": ["en", "ur"] },
+        "bio": { "type": "string", "description": "Optional profile biography." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on last update." }
+      },
+      "required": ["userId", "displayName", "role", "country", "currency", "language", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "E-commerce retail and B2B wholesale product listing.",
+      "type": "object",
+      "properties": {
+        "sellerId": { "type": "string" },
+        "sellerName": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "priceUsd": { "type": "number" },
+        "wholesalePriceUsd": { "type": "number" },
+        "moq": { "type": "integer" },
+        "discountPercent": { "type": "integer" },
+        "stock": { "type": "integer" },
+        "wholesaleEnabled": { "type": "boolean" },
+        "imageKey": { "type": "string" },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "integer" },
+        "approvalStatus": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "originCountry": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sellerId", "sellerName", "title", "description", "category", "priceUsd", "discountPercent", "stock", "wholesaleEnabled", "imageKey", "rating", "reviewCount", "approvalStatus", "originCountry", "createdAt", "updatedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Customer rating and review on a product.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "authorName", "rating", "comment", "createdAt"]
+    },
+    "ServiceListing": {
+      "title": "ServiceListing",
+      "description": "Professional digital or business service listing.",
+      "type": "object",
+      "properties": {
+        "sellerId": { "type": "string" },
+        "sellerName": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "priceUsd": { "type": "number" },
+        "deliveryDays": { "type": "integer" },
+        "imageKey": { "type": "string" },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "integer" },
+        "approvalStatus": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sellerId", "sellerName", "title", "description", "category", "priceUsd", "deliveryDays", "imageKey", "rating", "reviewCount", "approvalStatus", "createdAt", "updatedAt"]
+    },
+    "OrderRecord": {
+      "title": "OrderRecord",
+      "description": "Retail, wholesale, or service booking order record with test-mode payment info.",
+      "type": "object",
+      "properties": {
+        "buyerId": { "type": "string" },
+        "buyerName": { "type": "string" },
+        "sellerId": { "type": "string" },
+        "orderType": { "type": "string", "enum": ["RETAIL", "WHOLESALE", "SERVICE"] },
+        "itemsSummary": { "type": "string" },
+        "itemCount": { "type": "integer" },
+        "totalUsd": { "type": "number" },
+        "currency": { "type": "string", "enum": ["PKR", "USD", "GBP", "AED", "SAR"] },
+        "displayTotal": { "type": "number" },
+        "couponCode": { "type": "string" },
+        "discountUsd": { "type": "number" },
+        "shippingAddress": { "type": "string" },
+        "country": { "type": "string" },
+        "paymentMethod": { "type": "string", "enum": ["JAZZCASH", "EASYPAISA", "BANK_TRANSFER_PK", "VISA", "MASTERCARD", "PAYPAL"] },
+        "paymentMode": { "type": "string", "enum": ["TEST_MODE"] },
+        "status": { "type": "string", "enum": ["PLACED", "CONFIRMED", "SHIPPED", "DELIVERED", "CANCELLED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["buyerId", "buyerName", "sellerId", "orderType", "itemsSummary", "itemCount", "totalUsd", "currency", "displayTotal", "discountUsd", "shippingAddress", "country", "paymentMethod", "paymentMode", "status", "createdAt", "updatedAt"]
+    },
+    "WholesaleRfq": {
+      "title": "WholesaleRfq",
+      "description": "B2B bulk quotation request and supplier negotiation.",
+      "type": "object",
+      "properties": {
+        "buyerId": { "type": "string" },
+        "buyerName": { "type": "string" },
+        "sellerId": { "type": "string" },
+        "productTitle": { "type": "string" },
+        "quantity": { "type": "integer" },
+        "targetPriceUsd": { "type": "number" },
+        "quotedPriceUsd": { "type": "number" },
+        "notes": { "type": "string" },
+        "status": { "type": "string", "enum": ["REQUESTED", "QUOTED", "ACCEPTED", "DECLINED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["buyerId", "buyerName", "sellerId", "productTitle", "quantity", "targetPriceUsd", "notes", "status", "createdAt", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Direct messaging thread between buyer and seller.",
+      "type": "object",
+      "properties": {
+        "participantUids": { "type": "array" },
+        "subject": { "type": "string" },
+        "lastMessage": { "type": "string" },
+        "otherPartyName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["participantUids", "subject", "lastMessage", "otherPartyName", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Message inside a buyer-seller conversation.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "text": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "senderName", "text", "participantUids", "createdAt"]
+    },
+    "AiMessage": {
+      "title": "AiMessage",
+      "description": "Persisted turn in the user's Nexora AI Business Assistant chat history.",
+      "type": "object",
+      "properties": {
+        "role": { "type": "string", "enum": ["user", "model"] },
+        "text": { "type": "string" },
+        "topic": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["role", "text", "topic", "createdAt"]
+    },
+    "WishlistItem": {
+      "title": "WishlistItem",
+      "description": "Saved product or service in user's wishlist.",
+      "type": "object",
+      "properties": {
+        "itemId": { "type": "string" },
+        "itemType": { "type": "string", "enum": ["PRODUCT", "SERVICE"] },
+        "title": { "type": "string" },
+        "priceUsd": { "type": "number" },
+        "imageKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["itemId", "itemType", "title", "priceUsd", "imageKey", "createdAt"]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "User notification for orders, payments, account, or business alerts.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "category": { "type": "string", "enum": ["ORDER", "PAYMENT", "ACCOUNT", "BUSINESS", "SYSTEM"] },
+        "readFlag": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "body", "category", "readFlag", "createdAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Help and support inquiry submitted by a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "subject": { "type": "string" },
+        "message": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "IN_PROGRESS", "RESOLVED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userName", "subject", "message", "status", "createdAt", "updatedAt"]
+    },
+    "PlatformSettings": {
+      "title": "PlatformSettings",
+      "description": "Global platform commission and marketplace settings managed by admins.",
+      "type": "object",
+      "properties": {
+        "commissionPercent": { "type": "number" },
+        "maintenanceMode": { "type": "boolean" },
+        "announcement": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["commissionPercent", "maintenanceMode", "announcement", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profiles with strict owner/admin read-write isolation."
+    },
+    "/users/{userId}/ai_messages/{msgId}": {
+      "schema": { "$ref": "#/entities/AiMessage" },
+      "description": "User's persistent AI Business Assistant conversation history."
+    },
+    "/users/{userId}/wishlist/{itemId}": {
+      "schema": { "$ref": "#/entities/WishlistItem" },
+      "description": "User's saved marketplace wishlist."
+    },
+    "/users/{userId}/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/AppNotification" },
+      "description": "User's order, payment, and business alert notifications."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "E-commerce retail and B2B wholesale product catalog."
+    },
+    "/products/{productId}/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Customer reviews and ratings for products."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/ServiceListing" },
+      "description": "Professional services marketplace listings."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/OrderRecord" },
+      "description": "Retail, wholesale, and service orders with test-mode payment metadata."
+    },
+    "/rfqs/{rfqId}": {
+      "schema": { "$ref": "#/entities/WholesaleRfq" },
+      "description": "Wholesale quotation requests and supplier negotiations."
+    },
+    "/conversations/{convId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Buyer-seller messaging threads."
+    },
+    "/conversations/{convId}/messages/{msgId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages inside buyer-seller threads with denormalized participantUids."
+    },
+    "/support_tickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/SupportTicket" },
+      "description": "Customer support inquiries."
+    },
+    "/platform_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/PlatformSettings" },
+      "description": "Admin-managed platform commission and announcement settings."
+    }
+  }
+}
